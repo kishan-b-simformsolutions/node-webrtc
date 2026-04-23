@@ -1,0 +1,383 @@
+/* ============================================================
+   WebRTC DataChannel Demo — React Stylesheet
+   ============================================================ */
+
+/* ── Reset & base ──────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+  padding: 0 1rem 3rem;
+}
+
+/* ── Header ────────────────────────────────────────────────── */
+header {
+  text-align: center;
+  padding: 2rem 0 1rem;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  color: #38bdf8;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+.room-badge {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  background: #1e293b;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+}
+
+.state-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-left: 4px;
+  vertical-align: middle;
+  background: #64748b;
+}
+.state-dot.connecting {
+  background: #facc15;
+}
+.state-dot.connected {
+  background: #4ade80;
+}
+.state-dot.disconnected,
+.state-dot.failed {
+  background: #f87171;
+}
+
+/* ── Main layout ───────────────────────────────────────────── */
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Panel (each section) ──────────────────────────────────── */
+.panel {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.panel h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  color: #7dd3fc;
+}
+
+.share-status {
+  border: 1px solid #334155;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.share-status.waiting {
+  background: #1f2937;
+}
+
+.share-status.active {
+  background: #0f2f2a;
+  border-color: #1d8f6a;
+}
+
+.share-status p {
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.share-status-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  line-height: 1.1;
+}
+
+.share-status-top h2 {
+  margin-bottom: 0;
+}
+
+.share-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.share-status-badge.active {
+  border-color: #34d399;
+  color: #d1fae5;
+  background: rgba(5, 150, 105, 0.16);
+}
+
+.share-status-badge.waiting {
+  border-color: #64748b;
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.75);
+}
+
+.share-tabs {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.share-tabs-panel {
+  margin-top: -0.5rem;
+}
+
+.share-tab {
+  background: rgba(15, 23, 42, 0.55);
+  color: #cbd5e1;
+  border: 1px solid #475569;
+  flex: 1;
+}
+
+.share-tab:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.75);
+}
+
+.share-tab.active {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: #7dd3fc;
+  color: #cbd5e1;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Join row ──────────────────────────────────────────────── */
+.join-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.join-row input {
+  flex: 1;
+}
+
+/* ── Inputs & buttons ──────────────────────────────────────── */
+input[type="text"],
+input[type="file"] {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+  border-color: #38bdf8;
+}
+
+input[type="file"] {
+  padding: 0.45rem 0.6rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+button {
+  background: #0ea5e9;
+  color: #011627;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: #0284c7;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Log / message box ─────────────────────────────────────── */
+.log-box,
+.message-box {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 0.75rem;
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.log-entry {
+  padding: 2px 0;
+  color: #94a3b8;
+}
+
+.log-entry.error {
+  color: #f87171;
+}
+
+.log-entry.success {
+  color: #4ade80;
+}
+
+/* ── Chat messages ─────────────────────────────────────────── */
+.message-box {
+  min-height: 120px;
+  margin-bottom: 0.75rem;
+}
+
+.msg {
+  margin-bottom: 0.35rem;
+}
+
+.msg.me {
+  color: #38bdf8;
+}
+
+.msg.peer {
+  color: #a78bfa;
+}
+
+.msg .label {
+  font-weight: 600;
+}
+
+/* ── Chat input row ────────────────────────────────────────── */
+.chat-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-input-row input {
+  flex: 1;
+}
+
+/* ── File row ──────────────────────────────────────────────── */
+.file-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Progress bar ──────────────────────────────────────────── */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.progress-label {
+  font-size: 0.8rem;
+  min-width: 5rem;
+  color: #94a3b8;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 10px;
+  background: #334155;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #22d3ee;
+  border-radius: 99px;
+  transition: width 0.15s ease;
+}
+
+.progress-text {
+  font-size: 0.85rem;
+  min-width: 3.5rem;
+  text-align: right;
+  color: #94a3b8;
+}
+
+/* ── Download link inside file log ─────────────────────────── */
+.file-log a {
+  color: #38bdf8;
+  text-decoration: underline;
+}
+
+.file-log {
+  min-height: 60px;
+}
+
+/* ── Scrollbar (Webkit) ────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 99px;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 500px) {
+  header h1 {
+    font-size: 1.3rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .share-tabs {
+    flex-direction: column;
+  }
+
+  .share-status-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
